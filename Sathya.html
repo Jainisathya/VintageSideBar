@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Halloween Haunt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Playfair Display', serif;
+            color: #F5F5F5; /* Ghostly white for visibility */
+            background: linear-gradient(135deg, #000000 0%, #4B0082 50%, #FF7518 100%); /* Black-purple-orange Halloween gradient */
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Floating ghost particles for Halloween atmosphere */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(3px 3px at 20px 30px, #F5F5F5, transparent), /* Ghostly white */
+                radial-gradient(2px 2px at 40px 70px, #32CD32, transparent), /* Witch green */
+                radial-gradient(1px 1px at 90px 40px, #FF7518, transparent), /* Pumpkin orange */
+                radial-gradient(2px 2px at 130px 80px, #4B0082, transparent); /* Purple mist */
+            background-repeat: repeat;
+            background-size: 150px 100px;
+            animation: floatGhosts 25s linear infinite;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes floatGhosts {
+            from { transform: translateY(0px) rotate(0deg); }
+            to { transform: translateY(-100px) rotate(360deg); }
+        }
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Vintage Sidebar - Halloween Grimoire Theme */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #000000 0%, #4B0082 50%, #8B0000 100%); /* Black-purple-dark red */
+            background-image: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="cobweb" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 0 L100 100 M100 0 L0 100" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23cobweb)"/></svg>'), /* Cobweb texture */
+                linear-gradient(45deg, rgba(255,117,24,0.2) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(50,205,50,0.1) 25%, transparent 25%); /* Orange and green flecks */
+            background-size: 100px 100px, 100px 100px, 100px 100px;
+            box-shadow: 5px 0 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,117,24,0.3); /* Orange glow */
+            z-index: 1000;
+            padding: 30px 20px;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+            clip-path: polygon(0 0, 90% 0, 100% 5%, 100% 95%, 90% 100%, 0 100%); /* Bat-wing torn edge */
+        }
+        .sidebar h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8em;
+            color: #FF7518; /* Vibrant orange for visibility */
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 20px rgba(255,117,24,0.8), 0 0 10px #32CD32; /* Orange-green flicker glow */
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: 3px;
+            position: relative;
+            animation: flicker 2s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { opacity: 1; }
+            100% { opacity: 0.9; text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 30px rgba(255,117,24,1); }
+        }
+        .sidebar h1::after {
+            content: '👻'; /* Ghost icon */
+            display: block;
+            font-size: 1em;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+        .sidebar nav ul {
+            list-style: none;
+        }
+        .sidebar nav li {
+            margin: 25px 0;
+        }
+        .sidebar nav a {
+            display: block;
+            padding: 18px 25px;
+            color: #F5F5F5;
+            text-decoration: none;
+            font-size: 1.3em;
+            border-left: 4px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            background: rgba(75,0,130,0.3); /* Purple tint */
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .sidebar nav a::before {
+            content: '🦇'; /* Bat icon */
+            position: absolute;
+            left: 10px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: batFlutter 1s infinite alternate;
+        }
+        @keyframes batFlutter {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(10deg); }
+        }
+        .sidebar nav a:hover {
+            border-left-color: #FF7518; /* Orange accent */
+            background: rgba(255,117,24,0.4);
+            transform: translateX(15px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255,117,24,0.5), inset 0 0 10px rgba(255,117,24,0.3);
+            color: #000000; /* Black text on hover for contrast */
+        }
+        .sidebar nav a:hover::before {
+            opacity: 1;
+        }
+        .sidebar nav a::after {
+            content: '→';
+            position: absolute;
+            right: 15px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .sidebar nav a:hover::after {
+            opacity: 1;
+        }
+
+        /* Main Content with Parallax - Spooky Images */
+        .main {
+            margin-left: 280px;
+            flex: 1;
+            position: relative;
+        }
+        .parallax-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            will-change: transform;
+            filter: brightness(1.2) saturate(1.3); /* Boost for vibrant Halloween colors */
+            position: relative;
+        }
+        .parallax-bg::after { /* Subtle fog overlay for haunt */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(75,0,130,0.2));
+            pointer-events: none;
+        }
+        #section1 .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1511895243666-4f81c5b3b632?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); /* Pumpkin patch at dusk (oranges/purples) */
+        }
+        #section2 .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1513124030533-90a8c68068a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); /* Foggy haunted forest (greens/mist) */
+        }
+        #section3 .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80'); /* Full moon over graveyard (blues/silvers) – adapted for spooky */
+        }
+        .content {
+            background: rgba(0,0,0,0.85); /* Dark semi-transparent for visibility over images */
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,117,24,0.4); /* Orange inner glow */
+            text-align: center;
+            max-width: 700px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 3px solid; /* Colorful spooky borders */
+            animation: fadeInUp 1.2s ease-out;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        #section1 .content { border-color: #FF7518; } /* Orange for pumpkins */
+        #section2 .content { border-color: #32CD32; } /* Green for woods */
+        #section3 .content { border-color: #4B0082; } /* Purple for moon */
+        .content::before {
+            content: '🎃';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+            opacity: 0.8;
+        }
+        .content:hover {
+            transform: scale(1.05) translateY(-10px); /* Levitate effect */
+            box-shadow: 0 20px 50px rgba(255,117,24,0.6);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5em;
+            color: #FF7518; /* Orange for visibility */
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(255,117,24,0.7);
+            letter-spacing: 2px;
+        }
+        .content p {
+            font-size: 1.3em;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #F5F5F5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 250px;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+            }
+            .toggle-btn {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 1001;
+                background: linear-gradient(#000000, #4B0082);
+                color: #FF7518;
+                border: none;
+                padding: 12px;
+                cursor: pointer;
+                font-size: 1.5em;
+                border-radius: 8px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+                transition: all 0.3s ease;
+            }
+            .toggle-btn:hover {
+                transform: scale(1.1);
+                box-shadow: 0 6px 15px rgba(255,117,24,0.6);
+            }
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Lazy load for images */
+        .parallax-bg {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .parallax-section.visible .parallax-bg {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="toggleSidebar()">🦇</button>
+    
+    <div class="container">
+        <!-- Vintage Sidebar - Halloween Grimoire -->
+        <div class="sidebar" id="sidebar">
+            <h1>Halloween Grimoire</h1>
+            <nav>
+                <ul>
+                    <li><a href="#section1">Pumpkin Patch</a></li>
+                    <li><a href="#section2">Haunted Woods</a></li>
+                    <li><a href="#section3">Midnight Moon</a></li>
+                    <li><a href="#section1">Summon Spirits</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content with Parallax Sections -->
+        <div class="main">
+            <section id="section1" class="parallax-section">
+                <div class="parallax-bg"></div>
+                <div class="content">
+                    <h2>Enter the Spooky Realm</h2>
+                    <p>As twilight falls on the pumpkin patch, your vintage Halloween adventure awakens. Scroll through glowing jack-o'-lanterns and whispering winds of the night.</p>
+                </div>
+            </section>
+
+            <section id="section2" class="parallax-section">
+                <div class="parallax-bg"></div>
+                <div class="content">
+                    <h2>Wander the Haunted Trails</h2>
+                    <p>Creep through foggy woods where shadows dance like ghosts. Parallax layers reveal ancient curses and forgotten spells in this eerie vintage haunt.</p>
+                </div>
+            </section>
+
+            <section id="section3" class="parallax-section">
+                <div class="parallax-bg"></div>
+                <div class="content">
+                    <h2>Beneath the Eternal Moon</h2>
+                    <p>The full moon rises over graves of old, casting silver light on Halloween's legacy. Our styles brew retro terror with immersive, spine-chilling magic.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Parallax with JavaScript
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxBg = document.querySelectorAll('.parallax-bg');
+            parallaxBg.forEach((bg, index) => {
+                const speed = 0.4 + (index * 0.3); // Slower for depth
+                bg.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+
+            // Lazy load visibility
+            const sections = document.querySelectorAll('.parallax-section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    section.classList.add('visible');
+                }
+            });
+        });
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('
